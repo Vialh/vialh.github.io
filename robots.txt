@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vialh.github.io/sitemap.xml
