@@ -6,7 +6,7 @@ const CONFIG = {
     { title: 'Building & learning', image: 'assets/building.jpg', alt: 'Vialh holding a laptop displaying a web application' },
     { title: 'A moment to celebrate', image: 'assets/milestone.jpg', alt: 'Vialh holding a certificate and wearing a medal at an STI event' },
     { title: 'A change of scenery', image: 'assets/hiking.jpg', alt: 'Vialh hiking among tall grasses with mist and sunrise behind him' },
-    { title: 'Time for a ride', image: 'assets/cycling.jpg', alt: 'Vialh wearing a cycling helmet and jersey outdoors' },
+    { title: 'OpenAI / Codex seminar', image: 'assets/openai-codex-seminar.png', alt: 'Vialh attending an OpenAI / Codex seminar, standing beside an OpenAI event banner' },
     { title: 'Everyday moments', image: 'assets/everyday.jpg', alt: 'Vialh taking a mirror photo with headphones and a shoulder bag' }
   ],
   bio: 'I’m an IT student with a practical interest in software testing, debugging, and helping people solve technology problems. My HR internship helped me build teamwork, time management, and careful records organization skills. I use AI tools to learn faster, improve my work, and speed up development while understanding, testing, and reviewing everything I build myself.',
