@@ -22,10 +22,14 @@ The gallery fetches all pages of public repositories, hides your profile README 
 
 The contact form opens the visitor's email app. It does not send or store messages by itself; the visitor must press Send in that app.
 
+## Case studies
+
+The case studies are plain HTML pages in `work/`, sharing `work/case-study.css` and the colours in `style.css`. To add one, copy an existing page, add its card to `#case-studies` in `index.html` and add its address to `sitemap.xml`.
+
 ## Deploy to GitHub Pages
 
 1. Sign in to GitHub and create a **public** repository named `Vialh.github.io` for your main personal site, or use any repository name for a project site.
-2. Upload `index.html`, `style.css`, `script.js`, and the complete `assets` folder to the repository root. Keep this README if helpful. Do not upload the Sites `.openai` folder or `dist` copy.
+2. Upload `index.html`, `style.css`, `script.js`, and the complete `assets` and `work` folders to the repository root. Keep this README if helpful. Do not upload the Sites `.openai` folder or `dist` copy.
 3. Commit the files to the `main` branch.
 4. Open the repository's **Settings → Pages**.
 5. Under **Build and deployment**, choose **Deploy from a branch**.

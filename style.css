@@ -43,3 +43,10 @@ dialog:has(img[src^="assets/budgetly"],img[src^="assets/camayo"],img[src^="asset
 .activity-heading button:hover {color:var(--text)}
 .activity-heading button[aria-pressed=true] {background:var(--accent);color:var(--ink)}
 @media(max-width:400px){.activity-heading button{font-size:12px;padding:9px 6px}}
+
+/* Case study cards link to the pages in work/. */
+.case-thumb {display:block;background:var(--surface2)}
+.case-thumb img {display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:top}
+#case-studies .project-card {display:flex;flex-direction:column}
+#case-studies .project-body {display:flex;flex-direction:column;flex:1}
+#case-studies .project-links {margin-top:auto}

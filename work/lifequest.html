@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LifeQuest case study | Vialh Gonzales</title>
+<meta name="description" content="How LifeQuest, an RPG habit tracker, makes sure every completed quest is rewarded exactly once.">
+<meta name="author" content="Vialh D. Gonzales">
+<meta property="og:title" content="LifeQuest case study | Vialh Gonzales">
+<meta property="og:description" content="Making sure every completed quest is rewarded exactly once.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vialh.github.io/work/lifequest.html">
+<meta property="og:image" content="https://vialh.github.io/assets/lifequest.png">
+<link rel="canonical" href="https://vialh.github.io/work/lifequest.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="case-study.css">
+<script src="case-study.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="../index.html" aria-label="Vialh home">vialh<span>.</span></a>
+  <nav class="case-nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+  <div class="nav-actions"><button id="theme" aria-label="Switch to light mode">☀</button></div>
+</header>
+
+<main id="main" class="case">
+  <div class="case-intro">
+    <h1>LifeQuest</h1>
+    <p class="case-lead">A habit tracker that plays like an RPG. Finish real-life quests to earn XP and gold, keep a streak going and take on bosses.</p>
+    <div class="actions">
+      <a class="button primary" href="https://lifequest-blush-theta.vercel.app/preview" target="_blank" rel="noopener noreferrer">Try the preview</a>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../assets/lifequest.png" width="1440" height="900" alt="LifeQuest dashboard with a pixel-art adventurer, daily quests, a seven-day streak and an XP bar">
+    <figcaption>The public preview uses sample progress and needs no account.</figcaption>
+  </figure>
+
+  <dl class="case-facts">
+    <div><dt>Built with</dt><dd>Next.js, React, TypeScript, PostgreSQL, Prisma</dd></div>
+    <div><dt>Built in</dt><dd>December 2026</dd></div>
+    <div><dt>Status</dt><dd>Preview is public, accounts are in private testing</dd></div>
+  </dl>
+
+  <section class="case-part">
+    <h2>The problem</h2>
+    <div>
+      <p>XP and gold only mean something if they are earned fairly. A double tap, a second open tab or a slow connection that retries can all send the same “quest complete” message more than once.</p>
+      <p>If the app simply added a reward each time, progress would be wrong, and easy to cheat.</p>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>How I solved it</h2>
+    <div>
+      <h3>Every action gets a receipt</h3>
+      <p>Each action carries its own ID. The server saves a receipt with the result, so a repeated request gets the original answer back instead of a second reward.</p>
+      <ol class="case-steps">
+        <li>Lock the player’s account so only one change happens at a time.</li>
+        <li>Look for a receipt with this action’s ID.</li>
+        <li>If there is one, return the saved result and stop.</li>
+        <li>If not, work out the reward, save it and write the receipt together.</li>
+      </ol>
+
+      <h3>The server decides the reward</h3>
+      <p>The browser says which quest was finished, never how much it is worth. The server calculates the XP and limits quest XP to <strong>2,000 a day</strong>, with a separate weekly limit for bosses.</p>
+
+      <h3>Undo is allowed, but only briefly</h3>
+      <p>People tap the wrong quest, so a completion can be undone within <strong>60 seconds</strong> on the same day. Undo removes the quest’s rewards and puts the streak back to what it was before.</p>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>How it’s tested</h2>
+    <div>
+      <p>These checks passed on 12 December 2026:</p>
+      <ul>
+        <li><strong>28 unit tests</strong> for rules such as XP limits, streaks and password handling.</li>
+        <li><strong>7 gameplay tests</strong> on a real database, including the same reward requested several times at once.</li>
+        <li><strong>12 account security tests</strong> covering sign-in, two-factor codes, password resets and account deletion.</li>
+        <li><strong>34 checks on the live site</strong> after it was deployed.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>Current limits</h2>
+    <div>
+      <ul>
+        <li>Registration is closed until the app has its own verified email domain and a tested backup.</li>
+        <li>Reminders only appear inside the app. Push notifications are not built yet.</li>
+        <li>The source code is private. I’m happy to walk through it in an interview.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="case-more">
+    <span>More case studies</span>
+    <a class="button" href="budgetly.html">Budgetly</a>
+    <a class="button" href="ajs-printing.html">AJ’s Printing Services</a>
+  </div>
+</main>
+
+<footer><a class="brand" href="../index.html">vialh<span>.</span></a><div><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div><small>© 2026 Vialh D. Gonzales</small></footer>
+</body>
+</html>

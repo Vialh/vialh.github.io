@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Budgetly case study | Vialh Gonzales</title>
+<meta name="description" content="How Budgetly keeps wallet balances correct when entries arrive from a form, a screenshot and an Android phone.">
+<meta name="author" content="Vialh D. Gonzales">
+<meta property="og:title" content="Budgetly case study | Vialh Gonzales">
+<meta property="og:description" content="Keeping wallet balances correct when entries arrive from three places.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vialh.github.io/work/budgetly.html">
+<meta property="og:image" content="https://vialh.github.io/assets/budgetly.png">
+<link rel="canonical" href="https://vialh.github.io/work/budgetly.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="case-study.css">
+<script src="case-study.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="../index.html" aria-label="Vialh home">vialh<span>.</span></a>
+  <nav class="case-nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+  <div class="nav-actions"><button id="theme" aria-label="Switch to light mode">☀</button></div>
+</header>
+
+<main id="main" class="case">
+  <div class="case-intro">
+    <h1>Budgetly</h1>
+    <p class="case-lead">A budgeting app for income, spending, transfers, savings goals and recurring bills, with an Android companion that can pick up wallet payments.</p>
+    <div class="actions">
+      <a class="button primary" href="https://budget-tracking-blond.vercel.app" target="_blank" rel="noopener noreferrer">Open Budgetly</a>
+      <a class="button" href="https://github.com/Vialh/budget-tracking" target="_blank" rel="noopener noreferrer">View code</a>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../assets/budgetly.png" width="1366" height="850" alt="Budgetly sign-in page with the headline Make room for what matters">
+    <figcaption>The sign-in page. Budgets and transactions sit behind a verified account.</figcaption>
+  </figure>
+
+  <dl class="case-facts">
+    <div><dt>Built with</dt><dd>Next.js, TypeScript, PostgreSQL, Prisma, Kotlin</dd></div>
+    <div><dt>Built in</dt><dd>December 2026</dd></div>
+    <div><dt>Status</dt><dd>Web app live, Android app in testing</dd></div>
+  </dl>
+
+  <section class="case-part">
+    <h2>The problem</h2>
+    <div>
+      <p>A budgeting app is only useful if its balance matches the money you really have. In Budgetly, one payment can arrive in three ways: typed into a form, read from a screenshot, or detected by the Android app.</p>
+      <p>That means the same payment can show up twice, or show up late. A transfer can also fail halfway. Any of these would leave the balance wrong.</p>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>How I solved it</h2>
+    <div>
+      <h3>Overspending cancels the whole change</h3>
+      <p>Budgetly saves the entry, adds up the wallet again, then checks the result, all inside one database transaction. If a wallet would drop below zero, everything is undone, including both sides of a transfer. Credit cards are the exception, since they are meant to carry a balance owed.</p>
+<pre tabindex="0" aria-label="Balance check from funds.ts"><code>const balances = await readBalances(tx, userId, accounts);
+for (const account of accounts) {
+  if ((balances.get(account.id) ?? 0) &lt; 0)
+    throw new HttpError(422, "Insufficient funds in " + account.name + …);
+}</code></pre>
+
+      <h3>Uncertain phone alerts wait for review</h3>
+      <p>A phone can be offline when a payment happens and send the alert hours later. By then, you may have entered it yourself or corrected the wallet balance. Budgetly looks for both cases before the alert can change anything.</p>
+      <ol class="case-steps">
+        <li>Has this exact alert been received before? Ignore it.</li>
+        <li>Is there a matching entry with the same wallet, date, amount and type? Hold it for review.</li>
+        <li>Was the wallet balance corrected after this payment? Hold it for review.</li>
+        <li>Otherwise, record it and check the balance.</li>
+      </ol>
+
+      <h3>Payment screenshots stay in the browser</h3>
+      <p>Quick Add reads the text in a screenshot or receipt photo on your own device using Tesseract. You check the amount, date and wallet, and only those details are sent when you save.</p>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>How it’s tested</h2>
+    <div>
+      <p>Automated tests cover exact spending limits, reversed transfers, pending approvals, repeated balance corrections and keeping each person’s data separate. GitHub runs the checks against a temporary PostgreSQL database.</p>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>Current limits</h2>
+    <div>
+      <ul>
+        <li>Screenshot reading uses English language data and can misread an image, so every result needs a quick check.</li>
+        <li>Bill reminders and recurring entries run once a day, not at an exact time.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="case-more">
+    <span>More case studies</span>
+    <a class="button" href="lifequest.html">LifeQuest</a>
+    <a class="button" href="ajs-printing.html">AJ’s Printing Services</a>
+  </div>
+</main>
+
+<footer><a class="brand" href="../index.html">vialh<span>.</span></a><div><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div><small>© 2026 Vialh D. Gonzales</small></footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AJ’s Printing Services case study | Vialh Gonzales</title>
+<meta name="description" content="Rebuilding a print shop capstone in Next.js so stock, sales and print jobs always agree.">
+<meta name="author" content="Vialh D. Gonzales">
+<meta property="og:title" content="AJ’s Printing Services case study | Vialh Gonzales">
+<meta property="og:description" content="Rebuilding a print shop capstone so stock, sales and print jobs always agree.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vialh.github.io/work/ajs-printing.html">
+<meta property="og:image" content="https://vialh.github.io/assets/ajs-printing.png">
+<link rel="canonical" href="https://vialh.github.io/work/ajs-printing.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="case-study.css">
+<script src="case-study.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="../index.html" aria-label="Vialh home">vialh<span>.</span></a>
+  <nav class="case-nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+  <div class="nav-actions"><button id="theme" aria-label="Switch to light mode">☀</button></div>
+</header>
+
+<main id="main" class="case">
+  <div class="case-intro">
+    <h1>AJ’s Printing Services</h1>
+    <p class="case-lead">A workspace for print shop staff to record sales, follow print jobs, manage stock and pull reports. It rebuilds the Camayo capstone in Next.js.</p>
+    <div class="actions">
+      <a class="button primary" href="https://ajs-printing-services.vercel.app" target="_blank" rel="noopener noreferrer">See the sign-in page</a>
+      <a class="button" href="https://github.com/Vialh/Thesis-Capstone" target="_blank" rel="noopener noreferrer">Capstone code</a>
+    </div>
+  </div>
+
+  <div class="case-pair">
+    <figure>
+      <img src="../assets/camayo.png" width="1265" height="712" alt="Camayo Magic Touch reports page with stock movement filters">
+      <figcaption>Before: Camayo Magic Touch, built with Laravel.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/ajs-printing.png" width="1440" height="900" alt="AJ’s Printing Services staff sign-in page">
+      <figcaption>After: the rebuilt app. Everything past sign-in is for staff only.</figcaption>
+    </figure>
+  </div>
+
+  <dl class="case-facts">
+    <div><dt>Built with</dt><dd>Next.js, TypeScript, PostgreSQL, Better Auth</dd></div>
+    <div><dt>Built in</dt><dd>December 2026</dd></div>
+    <div><dt>Status</dt><dd>Live, staff accounts only</dd></div>
+  </dl>
+
+  <section class="case-part">
+    <h2>The problem</h2>
+    <div>
+      <p>In a busy shop, two people can sell the last item at the same moment. A cancelled job also has to put its stock back, but only once. When those details slip, the shelf and the system stop agreeing.</p>
+      <p>The rebuild also had gaps to close from the original: a placeholder sales link, reports with fixed data and a PDF button that did nothing.</p>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>How I solved it</h2>
+    <div>
+      <h3>Checking and taking stock is one step</h3>
+      <p>Checking the stock first and subtracting it afterwards leaves a gap where someone else can buy the same item. Here, the database subtracts stock only if enough is left. The second sale is refused with a clear message, and the price always comes from the database, not the browser.</p>
+
+      <h3>Print jobs follow a fixed path</h3>
+      <p>A job can only move to its next stage. Completed and cancelled jobs are final, so cancelling twice cannot return the stock twice.</p>
+      <ol class="case-steps">
+        <li>Pending: the sale is recorded and its stock is set aside.</li>
+        <li>Printing: the job is being made.</li>
+        <li>Ready: the order can be picked up.</li>
+        <li>Completed: the job is closed. Before this point, an administrator can cancel it.</li>
+      </ol>
+
+      <h3>Reports follow the shop’s day</h3>
+      <p>Servers often run on a different clock, which can push a late sale into the wrong date. Reports use Manila time, and prices are stored in centavos so totals never pick up rounding errors.</p>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>A bug I fixed</h2>
+    <div>
+      <p>The live app has two web addresses, but its sign-in check only trusted the one in its settings. Signing in from the other address was refused.</p>
+      <p>I moved the list of trusted addresses into one shared function and used it for both sign-in and saving data, so the two checks can’t disagree. Other addresses are still blocked.</p>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>How it’s tested</h2>
+    <div>
+      <p>These checks passed on 10 December 2026, using a separate test database:</p>
+      <ul>
+        <li><strong>17 workflow checks</strong> that use the app the way staff would.</li>
+        <li><strong>7 tests</strong> for business rules and security.</li>
+        <li><strong>2 database checks</strong> for stock limits and older open jobs.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>Current limits</h2>
+    <div>
+      <ul>
+        <li>Payments are taken at the counter. The app records sales but does not process payments.</li>
+        <li>Stock counts finished products, not the paper and ink used to make them.</li>
+        <li>The rebuilt source code is private. I’m happy to walk through it in an interview.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="case-more">
+    <span>More case studies</span>
+    <a class="button" href="budgetly.html">Budgetly</a>
+    <a class="button" href="lifequest.html">LifeQuest</a>
+  </div>
+</main>
+
+<footer><a class="brand" href="../index.html">vialh<span>.</span></a><div><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div><small>© 2026 Vialh D. Gonzales</small></footer>
+</body>
+</html>
