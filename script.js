@@ -130,7 +130,7 @@ const languageColors = {'PHP':'#4F5D95','C#':'#178600','HTML':'#e34c26','CSS':'#
 const showcase = repo => (repo.topics || []).includes('showcase') || /-showcase$/i.test(repo.name);
 function displayName(name) { if (CONFIG.projectNames[name]) return CONFIG.projectNames[name]; return name.replace(/-showcase$/i,'').replace(/([a-z])([A-Z])/g,'$1 $2').split(/[-_\s]+/).map(w => /^(gwa|hr|it|ui|api)$/i.test(w) ? w.toUpperCase() : w.charAt(0).toUpperCase()+w.slice(1)).join(' '); }
 function languageGroup(repo) { return ['HTML','CSS'].includes(repo.language) ? 'HTML/CSS' : repo.language || 'Other'; }
-function projectCard(repo, detailed = false) { const name = displayName(repo.name), isPrivate = showcase(repo); const initials = name.split(' ').map(w=>w[0]).slice(0,2).join(''); const info = projects[repo.name]; const preview = `https://raw.githubusercontent.com/${encodeURIComponent(CONFIG.username)}/${encodeURIComponent(repo.name)}/${encodeURIComponent(repo.default_branch)}/preview.png`; const demo = repo.homepage && safeURL(repo.homepage.match(/^https?:\/\//i) ? repo.homepage : `https://${repo.homepage}`); return `<article class="project-card">${detailed && info ? illustration(info) : detailed ? `<div class="thumbnail"><span class="initials" aria-hidden="true">${esc(initials)}</span><img src="${esc(preview)}" alt="${esc(name)} project preview" loading="lazy" data-preview></div>` : ''}<div class="project-body">${isPrivate ? '<span class="private-badge">Private Source</span>' : ''}<h3>${esc(name)}</h3><p class="project-description">${esc(info?.summary || repo.description || repo.name)}</p>${tags(info?.stack || (repo.topics || []).filter(t=>t !== 'showcase'))}<div class="project-meta"><span><i class="language-dot" style="--lang:${languageColors[repo.language] || '#8ba69d'}"></i>${esc(repo.language || 'Not specified')}</span><span aria-label="${repo.stargazers_count} stars">☆ ${repo.stargazers_count}</span><span aria-label="${repo.forks_count} forks">⑂ ${repo.forks_count}</span>${repo.fork ? '<span>Fork</span>' : ''}</div><p class="updated">Updated ${new Date(repo.updated_at).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})}</p><div class="project-links"><a class="button" href="${esc(safeURL(repo.html_url))}${isPrivate ? '#readme' : ''}" ${external}>${isPrivate ? 'View Details' : 'View Code'}</a>${demo ? `<a class="button primary" href="${esc(demo)}" ${external}>Live Demo</a>` : ''}</div></div></article>`; }
+function projectCard(repo, detailed = false) { const name = displayName(repo.name), isPrivate = showcase(repo); const initials = name.split(' ').map(w=>w[0]).slice(0,2).join(''); const info = projects[repo.name]; const preview = `https://raw.githubusercontent.com/${encodeURIComponent(CONFIG.username)}/${encodeURIComponent(repo.name)}/${encodeURIComponent(repo.default_branch)}/preview.png`; const demo = repo.homepage && safeURL(repo.homepage.match(/^https?:\/\//i) ? repo.homepage : `https://${repo.homepage}`); return `<article class="project-card">${detailed && info ? projectPreview(info, name) : detailed ? `<div class="thumbnail"><span class="initials" aria-hidden="true">${esc(initials)}</span><img src="${esc(preview)}" alt="${esc(name)} project preview" loading="lazy" data-preview></div>` : ''}<div class="project-body">${isPrivate ? '<span class="private-badge">Private Source</span>' : ''}<h3>${esc(name)}</h3><p class="project-description">${esc(info?.summary || repo.description || repo.name)}</p>${tags(info?.stack || (repo.topics || []).filter(t=>t !== 'showcase'))}<div class="project-meta"><span><i class="language-dot" style="--lang:${languageColors[repo.language] || '#8ba69d'}"></i>${esc(repo.language || 'Not specified')}</span><span aria-label="${repo.stargazers_count} stars">☆ ${repo.stargazers_count}</span><span aria-label="${repo.forks_count} forks">⑂ ${repo.forks_count}</span>${repo.fork ? '<span>Fork</span>' : ''}</div><p class="updated">Updated ${new Date(repo.updated_at).toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})}</p><div class="project-links"><a class="button" href="${esc(safeURL(repo.html_url))}${isPrivate ? '#readme' : ''}" ${external}>${isPrivate ? 'View Details' : 'View Code'}</a>${demo ? `<a class="button primary" href="${esc(demo)}" ${external}>Live Demo</a>` : ''}</div></div></article>`; }
 document.addEventListener('error', e => { if (e.target.matches?.('[data-preview]')) e.target.remove(); }, true);
 function renderProjects() { const showForks = $('#forks').checked, query = $('#search').value.trim().toLowerCase(); const visible = repositories.filter(r => (showForks || !r.fork) && (selectedFilter === 'All' || selectedFilter === 'Private Projects' && showcase(r) || languageGroup(r) === selectedFilter) && [r.name,displayName(r.name),projects[r.name]?.summary,r.description].join(' ').toLowerCase().includes(query)); $('#project-grid').innerHTML = visible.map(r=>projectCard(r)).join(''); $('#project-grid').setAttribute('aria-busy','false'); $('#project-status').textContent = visible.length ? `${visible.length} project${visible.length === 1 ? '' : 's'}${query ? ' matching your search' : ''}` : 'No projects match these filters. Try another language or search.'; const featured = CONFIG.featured.map(name => repositories.find(r => r.name.replace(/-showcase$/i,'').toLowerCase() === name.replace(/-showcase$/i,'').toLowerCase())).filter(r=>r && (showForks || !r.fork)); $('#featured').innerHTML = featured.map(r=>projectCard(r,true)).join(''); $('#featured-wrap').hidden = !featured.length; }
 async function githubFetch(url) { const response = await fetch(url,{headers:{Accept:'application/vnd.github+json'}, signal:AbortSignal.timeout(15000)}); if (!response.ok) throw new Error(`GitHub ${response.status}`); return response.json(); }
@@ -143,34 +143,75 @@ const projects = {
   'budget-tracking': {
     summary: 'Track income and spending, plan recurring bills and set savings goals across accounts.',
     stack: ['Next.js', 'PostgreSQL', 'TypeScript'],
-    label: 'Personal finance', color: '#93e6c4',
-    icon: '<path d="M14 54V34m14 20V24m14 30V36m14 18V14" stroke-width="8"/>'
+    screen: 'Sign-in page', image: 'assets/budgetly.png'
   },
   'Thesis-Capstone': {
     summary: 'Manage printing jobs, track raw materials and record sales and purchase orders in one place.',
     stack: ['Laravel', 'PHP'],
-    label: 'Print shop management', color: '#ffbf83',
-    icon: '<path d="M8 20 34 6l26 14v30L34 64 8 50zM8 20l26 14 26-14M34 34v30M21 13l26 14v12"/>'
+    screen: 'Stock movement and sales reports', image: 'assets/camayo.png'
   },
   'vialh.github.io': {
     summary: 'Explore my skills, photography and projects on a responsive site that pulls activity from GitHub.',
     stack: ['HTML', 'CSS', 'JavaScript'],
-    label: 'Portfolio website', color: '#bcbbff',
-    icon: '<rect x="4" y="10" width="60" height="48" rx="6"/><path d="M4 23h60M13 17h1m6 0h1M26 33l-8 7 8 7m16-14 8 7-8 7"/>'
+    screen: 'Home page', image: 'assets/portfolio.png'
   }
 };
 
-function illustration(info) {
-  return `<div class="cover" style="--tone:${info.color}">
-    <svg width="68" height="68" viewBox="0 0 68 68" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${info.icon}</svg>
-    ${info.label}</div>`;
+function projectPreview(info, name) {
+  const title = esc(name + ' ? ' + info.screen);
+  return `<button type="button" class="project-preview" aria-label="Enlarge ${title}" aria-haspopup="dialog">
+    <img src="${info.image}" alt="${title}" loading="lazy">
+    <span>${info.screen} <b aria-hidden="true">?</b></span>
+  </button>`;
 }
 
-function drawActivity(days, saved) {
+$('#featured').addEventListener('click', event => {
+  const button = event.target.closest('.project-preview');
+  if (!button) return;
+  const preview = button.querySelector('img').cloneNode();
+  preview.loading = 'eager';
+  const caption = document.createElement('h3');
+  caption.textContent = preview.alt;
+  $('#lightbox-content').replaceChildren(preview, caption);
+  dialog.setAttribute('aria-label', preview.alt);
+  dialog.showModal();
+});
+
+const today = new Date();
+const currentYear = today.getFullYear();
+const dateLimit = [currentYear, String(today.getMonth()+1).padStart(2,'0'), String(today.getDate()).padStart(2,'0')].join('-');
+let selectedYear = currentYear;
+let liveDays = [];
+$('#activity').innerHTML = `
+  <div class="activity-heading">
+    <h3 id="activity-total" aria-live="polite"></h3>
+    <div role="group" aria-label="Contribution year">
+      <button type="button" data-year="${currentYear}">This year · ${currentYear}</button>
+      <button type="button" data-year="${currentYear-1}">Last year · ${currentYear-1}</button>
+    </div>
+  </div><div id="activity-chart"></div>`;
+const yearButtons = document.querySelectorAll('#activity [data-year]');
+yearButtons.forEach(button => button.addEventListener('click', () => {
+  selectedYear = Number(button.dataset.year);
+  drawActivity();
+}));
+
+function drawActivity() {
+  yearButtons.forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.year) === selectedYear)));
+  const inYear = ([date]) => date.startsWith(selectedYear + '-') && date <= dateLimit;
+  const fresh = liveDays.filter(inYear);
+  const cached = savedDays.filter(inYear);
+  const saved = !fresh.length || fresh.at(-1)[0] < cached.at(-1)?.[0];
+  const days = saved ? cached : fresh;
+  if (!days.length) {
+    $('#activity-total').textContent = 'Activity unavailable for ' + selectedYear;
+    $('#activity-chart').innerHTML = '<a href="https://github.com/Vialh">View on GitHub ↗</a>';
+    return;
+  }
   const last = days.at(-1)[0];
-  if (last < savedDays.at(-1)[0]) return;
   const offset = new Date(days[0][0]).getUTCDay();
-  const columns = Math.ceil((days.length + offset) / 7);
+  const yearLength = (Date.UTC(selectedYear+1,0,1)-Date.UTC(selectedYear,0,1))/86400000;
+  const columns = Math.ceil((yearLength + offset) / 7);
   let total = 0, cells = '';
   days.forEach(([date,count,level], i) => {
     const day = new Date(date);
@@ -182,20 +223,24 @@ function drawActivity(days, saved) {
     const label = esc(`${count} contribution${count===1?'':'s'} on ${date}`);
     cells += `<i data-level="${Number(level)}" style="grid-area:${row} / ${column}" title="${label}" role="img" aria-label="${label}"></i>`;
   });
-  $('#activity').innerHTML = `<h3>${total} contributions in the last year</h3>
+  $('#activity-total').textContent = `${total} contribution${total===1?'':'s'} in ${selectedYear}`;
+  $('#activity-chart').innerHTML = `
     <div class="calendar-scroll" tabindex="0" role="region" aria-label="Daily contributions">
     <div class="calendar" style="--weeks:${columns}">
     <span style="grid-area:3/1">Mon</span><span style="grid-area:5/1">Wed</span><span style="grid-area:7/1">Fri</span>${cells}</div></div>
     <div class="legend"><a href="https://github.com/Vialh" ${external}>${saved?'Saved activity through '+esc(last):'View on GitHub'} ↗</a>
     Less ${[0,1,2,3,4].map(n=>`<i data-level="${n}"></i>`).join('')} More</div>`;
   const scroll = $('#activity .calendar-scroll');
-  scroll.scrollLeft = scroll.scrollWidth;
+  scroll.scrollLeft = scroll.scrollWidth * Math.ceil((days.length + offset)/7) / columns - scroll.clientWidth;
 }
 
-drawActivity(savedDays,true);
-fetch('https://github-contributions-api.jogruber.de/v4/Vialh?y=last')
+drawActivity();
+fetch(`https://github-contributions-api.jogruber.de/v4/Vialh?y=${currentYear-1}&y=${currentYear}`)
   .then(response=>response.json())
-  .then(data=>drawActivity(data.contributions.map(d=>[d.date,d.count,d.level]),false))
+  .then(data=>{
+    liveDays = data.contributions.map(d=>[d.date,d.count,d.level]);
+    drawActivity();
+  })
   .catch(()=>{}); // Keep the dated snapshot when the service is unavailable.
 loadProfile();
 loadRepositories();

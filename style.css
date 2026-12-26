@@ -9,13 +9,13 @@
 /* Layer outgoing and incoming photos so both travel together through the frame. */
 .personal-grid{position:relative;overflow:hidden;border-radius:12px;height:542px}.personal-grid .personal-card{position:absolute;inset:0;height:100%;border-radius:0;will-change:transform}.personal-grid .personal-card img{height:100%;width:100%}@media(max-width:520px){.personal-grid{height:432px}}
 
-.cover {
-  display:grid; place-content:center; justify-items:center; gap:14px;
-  height:170px; color:var(--tone); font-weight:700; font-size:14px;
-  background:radial-gradient(circle at center,transparent 54%,#10171766 55%),
-    linear-gradient(125deg,#ffffff09,transparent),#142023;
-  background-size: auto, auto, auto;
-}
+.project-preview {display:block;width:100%;padding:0;border:0;background:var(--surface2);color:var(--muted);cursor:zoom-in;font:inherit}
+.project-preview img {display:block;width:100%;aspect-ratio:1.6;object-fit:contain}
+.project-preview span {display:flex;align-items:center;justify-content:space-between;padding:8px 14px;font-size:13px}
+.project-preview b {font-size:20px;color:var(--accent)}
+.project-preview:hover {color:var(--accent)}
+.project-preview:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
+dialog:has(img[src^="assets/budgetly"],img[src^="assets/camayo"],img[src^="assets/portfolio"]) {width:min(1260px,95vw);max-width:95vw;padding:16px}
 #projects .project-description {display:block;overflow:visible}
 #activity {
   margin:22px 0 36px; padding:clamp(14px,3vw,26px); border:1px solid var(--line);
@@ -36,3 +36,10 @@
 .legend i {width:12px}
 .legend a {margin-right:auto;color:var(--accent)}
 @media(max-width:480px){.legend a{width:100%}}
+.activity-heading {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:16px}
+#activity .activity-heading h3 {margin:0}
+.activity-heading [role=group] {display:flex;padding:3px;border:1px solid var(--line);border-radius:12px;gap:2px}
+.activity-heading button {padding:9px 10px;background:transparent;color:var(--muted);border:0;cursor:pointer;font:inherit;font-size:13px;font-weight:600;border-radius:9px}
+.activity-heading button:hover {color:var(--text)}
+.activity-heading button[aria-pressed=true] {background:var(--accent);color:var(--ink)}
+@media(max-width:400px){.activity-heading button{font-size:12px;padding:9px 6px}}
