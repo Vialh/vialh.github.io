@@ -8,3 +8,31 @@
 .carousel-controls{flex-wrap:wrap}.carousel-controls>#photo-playback{width:auto;padding-inline:14px;font-size:14px}
 /* Layer outgoing and incoming photos so both travel together through the frame. */
 .personal-grid{position:relative;overflow:hidden;border-radius:12px;height:542px}.personal-grid .personal-card{position:absolute;inset:0;height:100%;border-radius:0;will-change:transform}.personal-grid .personal-card img{height:100%;width:100%}@media(max-width:520px){.personal-grid{height:432px}}
+
+.cover {
+  display:grid; place-content:center; justify-items:center; gap:14px;
+  height:170px; color:var(--tone); font-weight:700; font-size:14px;
+  background:radial-gradient(circle at center,transparent 54%,#10171766 55%),
+    linear-gradient(125deg,#ffffff09,transparent),#142023;
+  background-size: auto, auto, auto;
+}
+#projects .project-description {display:block;overflow:visible}
+#activity {
+  margin:22px 0 36px; padding:clamp(14px,3vw,26px); border:1px solid var(--line);
+  border-radius:18px; background:var(--surface); min-width:0;
+}
+#activity h3 {font-size:1.1rem;margin:0 0 16px}
+.calendar-scroll {overflow-x:auto;padding-bottom:8px}
+.calendar {
+  display:grid;grid-template-columns:34px repeat(var(--weeks),minmax(0,1fr));
+  gap:3px;min-width:750px;align-items:center;font-size:12px;color:var(--muted)
+}
+#activity i {display:block;aspect-ratio:1;border-radius:22%;background:var(--line)}
+#activity [data-level="1"] {background:#0e542d}
+#activity [data-level="2"] {background:#087d39}
+#activity [data-level="3"] {background:#25a647}
+#activity [data-level="4"] {background:#57db69}
+.legend {display:flex;align-items:center;gap:4px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-top:8px}
+.legend i {width:12px}
+.legend a {margin-right:auto;color:var(--accent)}
+@media(max-width:480px){.legend a{width:100%}}
