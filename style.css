@@ -17,6 +17,7 @@
 .project-preview:focus-visible {outline:2px solid var(--accent);outline-offset:-3px}
 dialog:has(img[src^="assets/budgetly"],img[src^="assets/camayo"],img[src^="assets/portfolio"]) {width:min(1260px,95vw);max-width:95vw;padding:16px}
 #projects .project-description {display:block;overflow:visible}
+.project-credits {font-size:13px;margin-bottom:14px}
 #activity {
   margin:22px 0 36px; padding:clamp(14px,3vw,26px); border:1px solid var(--line);
   border-radius:18px; background:var(--surface); min-width:0;
