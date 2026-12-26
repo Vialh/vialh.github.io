@@ -158,10 +158,10 @@ const projects = {
 };
 
 function projectPreview(info, name) {
-  const title = esc(name + ' ? ' + info.screen);
+  const title = esc(name + ': ' + info.screen);
   return `<button type="button" class="project-preview" aria-label="Enlarge ${title}" aria-haspopup="dialog">
     <img src="${info.image}" alt="${title}" loading="lazy">
-    <span>${info.screen} <b aria-hidden="true">?</b></span>
+    <span>${info.screen} <b aria-hidden="true">+</b></span>
   </button>`;
 }
 
