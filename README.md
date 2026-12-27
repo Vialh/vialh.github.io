@@ -12,7 +12,8 @@ Edit the `CONFIG` object at the top of `script.js`:
 
 - Put a real photo in `assets/profile.jpg`, then set `photo: 'assets/profile.jpg'`.
 - Put your actual resume in `assets/resume.pdf`, then set `resume: 'assets/resume.pdf'`. Until then, the resume button clearly says it is coming soon.
-- Change personal details, featured repository names, skills, social links, and certificates there.
+- Change personal details, featured repository names, skills, and certificates there.
+- Edit the biography and social links in `index.html`. Keep the profile JSON-LD and search description consistent with the visible text. Update the year of study when it changes.
 - Replace creative placeholders with `image: 'assets/your-image.jpg'`, a descriptive title, and an optional `url` to a video or design. Clicking opens an accessible lightbox; video links open externally.
 - Add a `preview.png` to the root of any public repository for its project thumbnail. Missing images fall back to project initials.
 - For private-source work, publish a separate public `project-name-showcase` repository containing a README, screenshots, and optional demo link. Add the `showcase` GitHub topic and stack topics. Never put private code or secrets in it. Either the suffix or topic is recognized. The card links to the README as “View Details.”

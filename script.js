@@ -9,10 +9,8 @@ const CONFIG = {
     { title: 'OpenAI / Codex seminar', image: 'assets/openai-codex-seminar.png', alt: 'Vialh attending an OpenAI / Codex seminar, standing beside an OpenAI event banner' },
     { title: 'Everyday moments', image: 'assets/everyday.jpg', alt: 'Vialh taking a mirror photo with headphones and a shoulder bag' }
   ],
-  bio: 'I’m an IT student with a practical interest in software testing, debugging, and helping people solve technology problems. My HR internship helped me build teamwork, time management, and careful records organization skills. I use AI tools to learn faster, improve my work, and speed up development while understanding, testing, and reviewing everything I build myself.',
   featured: ['budget-tracking', 'Thesis-Capstone', 'vialh.github.io'],
   projectNames: { 'vialh.github.io': 'Personal Portfolio', 'budget-tracking': 'Budgetly', 'Thesis-Capstone': 'Camayo Magic Touch' },
-  socials: { GitHub: 'https://github.com/Vialh', LinkedIn: 'https://www.linkedin.com/in/vialh-gonzales-612248449', Facebook: 'https://www.facebook.com/share/1EN9gkGsKA/', Instagram: 'https://www.instagram.com/biyallllll/' },
   creative: [
     { title: 'UI design explorations', tool: 'Figma', description: 'A space for interface mockups and thoughtful user experiences.', image: '', url: '', symbol: 'Aa' },
     { title: 'Visual stories', tool: 'Canva', description: 'A space for posters, layouts, and graphic design experiments.', image: '', url: '', symbol: '✳' },
@@ -36,11 +34,9 @@ const tags = values => `<div class="tags">${values.map(v => `<span>${esc(v)}</sp
 function toast(message) { $('#toast').textContent = message; $('#toast').hidden = false; clearTimeout(toast.timer); toast.timer = setTimeout(() => $('#toast').hidden = true, 5500); }
 
 // Personal content and editable placeholders.
-$('#bio').textContent = CONFIG.bio;
 $('#year').textContent = new Date().getFullYear();
 $('#email-link').textContent = CONFIG.email; $('#email-link').href = `mailto:${CONFIG.email}`;
 $('#phone-link').textContent = CONFIG.phone; $('#phone-link').href = `tel:${CONFIG.phone.replace(/\s/g, '')}`;
-$('#social-links').innerHTML = Object.entries(CONFIG.socials).map(([name,url]) => `<a href="${esc(safeURL(url))}" ${external} aria-label="${esc(name)} profile"><span aria-hidden="true">${{GitHub:'⌘',LinkedIn:'in',Facebook:'f',Instagram:'◎'}[name] || '◎'}</span> ${esc(name)}</a>`).join('');
 if (CONFIG.photo) { const img = new Image(); img.src = safeURL(CONFIG.photo); img.alt = CONFIG.name; img.onload = () => { $('#portrait').replaceChildren(img); $('#portrait').removeAttribute('role'); $('#portrait').removeAttribute('aria-label'); }; }
 if (CONFIG.resume) { $('#resume').href = safeURL(CONFIG.resume); $('#resume').download = 'Vialh-Gonzales-Resume.pdf'; } else { $('#resume').addEventListener('click', e => { e.preventDefault(); toast('Resume coming soon. Please email me for a copy.'); }); }
 $('#skill-grid').innerHTML = CONFIG.skills.map(s => `<article class="skill-card"><span class="card-icon" aria-hidden="true">${s.icon}</span><h3>${esc(s.title)}</h3>${tags(s.items)}${s.note ? `<p>${esc(s.note)}</p>` : ''}</article>`).join('');
