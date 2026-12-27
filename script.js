@@ -1,7 +1,7 @@
 // EDIT HERE: personal details, featured names, and creative items live together.
 const CONFIG = {
   name: 'Vialh D. Gonzales', username: 'Vialh', email: 'vialhgon@gmail.com', phone: '+63 966 382 0554',
-  photo: 'assets/profile.jpg', resume: '', // Add assets/resume.pdf when ready.
+  photo: 'assets/profile.jpg', resume: 'assets/resume.pdf',
   photos: [
     { title: 'Building & learning', image: 'assets/building.jpg', alt: 'Vialh holding a laptop displaying a web application' },
     { title: 'A moment to celebrate', image: 'assets/milestone.jpg', alt: 'Vialh holding a certificate and wearing a medal at an STI event' },
