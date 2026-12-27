@@ -12,6 +12,7 @@
 .case figure img {display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface2)}
 .case figcaption {font-size:13px;color:var(--muted);margin-top:10px}
 .case-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.case-part + .case-pair {margin-top:60px}
 .case-pair img {aspect-ratio:1.6;object-fit:cover;object-position:top left}
 
 .case-facts {display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:30px;margin:36px 0 0;padding:24px 0;border-block:1px solid var(--line)}

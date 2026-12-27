@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepoLens case study | Vialh Gonzales</title>
+<meta name="description" content="How RepoLens maps a GitHub repository and answers questions about it with links to the exact lines.">
+<meta name="author" content="Vialh D. Gonzales">
+<meta property="og:title" content="RepoLens case study | Vialh Gonzales">
+<meta property="og:description" content="Answering questions about a codebase with links to the exact lines.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://vialh.github.io/work/repolens.html">
+<meta property="og:image" content="https://vialh.github.io/assets/repolens.png">
+<link rel="canonical" href="https://vialh.github.io/work/repolens.html">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="case-study.css">
+<script src="case-study.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <a class="brand" href="../index.html" aria-label="Vialh home">vialh<span>.</span></a>
+  <nav class="case-nav" aria-label="Main navigation"><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+  <div class="nav-actions"><button id="theme" aria-label="Switch to light mode">☀</button></div>
+</header>
+
+<main id="main" class="case">
+  <div class="case-intro">
+    <h1>RepoLens</h1>
+    <p class="case-lead">Paste a public GitHub repository to see how its files connect, then ask questions and open the exact lines behind each answer.</p>
+    <div class="actions">
+      <a class="button primary" href="https://repolens-khaki.vercel.app" target="_blank" rel="noopener noreferrer">Open RepoLens</a>
+    </div>
+  </div>
+
+  <figure>
+    <img src="../assets/repolens.png" width="1440" height="900" alt="RepoLens home page with the headline Bring any codebase into focus, beside a map of connected files">
+    <figcaption>The home page. The map shows RepoLens’s own source files and how they import each other.</figcaption>
+  </figure>
+
+  <dl class="case-facts">
+    <div><dt>Built with</dt><dd>Next.js, TypeScript, PostgreSQL, Prisma, Redis</dd></div>
+    <div><dt>Built in</dt><dd>December 2026</dd></div>
+    <div><dt>Status</dt><dd>Live, sign in with GitHub</dd></div>
+  </dl>
+
+  <section class="case-part">
+    <h2>The problem</h2>
+    <div>
+      <p>Opening an unfamiliar codebase is slow. You have to work out where things start, which files depend on each other and where a feature lives before you can change anything.</p>
+      <p>A tool that explains code has its own problem: an answer can sound right and point to something that isn’t there. It also has to read files written by strangers, which may contain leaked passwords or harmful scripts.</p>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>How I solved it</h2>
+    <div>
+      <h3>Every citation is checked</h3>
+      <p>The server chooses the source lines first and gives each one a number. Before an answer is saved, any citation that doesn’t match one of those sources is removed.</p>
+<pre tabindex="0" aria-label="Citation check from citations.ts"><code>const source = bySource.get(Number(digits));
+if (!source) return "";</code></pre>
+
+      <h3>Repository files are read, never run</h3>
+      <p>Each repository goes through the same steps before anything reaches the database.</p>
+      <ol class="case-steps">
+        <li>Stream the download through memory, with limits on its size and time.</li>
+        <li>Skip links, unsafe paths and sensitive files such as .env and private keys.</li>
+        <li>Replace suspected passwords and tokens in the remaining files.</li>
+        <li>Find the functions, classes and imports, then match each import to a real file.</li>
+      </ol>
+
+      <h3>Only changed files are processed again</h3>
+      <p>Git gives every version of a file its own fingerprint. When a repository gets new commits, RepoLens compares fingerprints and reuses its earlier work for files that stayed the same.</p>
+    </div>
+  </section>
+
+  <div class="case-pair">
+    <figure>
+      <img src="../assets/repolens-graph.png" width="1440" height="900" loading="lazy" alt="Import graph of the Express project with application.js selected and its connected files highlighted">
+      <figcaption>Selecting a file shows what it imports and what depends on it.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/repolens-ask.png" width="1440" height="900" loading="lazy" alt="The question Where is the router created, answered with five numbered sources and their line ranges">
+      <figcaption>Each numbered source opens the matching lines.</figcaption>
+    </figure>
+  </div>
+
+  <section class="case-part">
+    <h2>How it’s tested</h2>
+    <div>
+      <p>These checks passed on 27 December 2026:</p>
+      <ul>
+        <li><strong>183 automated tests</strong> covering areas such as sign-in, citations, secret removal and the full analysis on a real PostgreSQL engine.</li>
+        <li><strong>Browser tests</strong> of every page in light and dark mode, on desktop and mobile, with automated accessibility checks.</li>
+        <li><strong>A scan for secrets</strong> across the full Git history, run by GitHub on each push.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-part">
+    <h2>Current limits</h2>
+    <div>
+      <ul>
+        <li>The live version lists the best-matching code instead of writing an explanation. Written answers need a paid AI model, which is built in but not switched on.</li>
+        <li>Only public repositories work. Large ones may be partly analyzed, and the very largest are refused.</li>
+        <li>The source code is private. I’m happy to walk through it in an interview.</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="case-more">
+    <span>More case studies</span>
+    <a class="button" href="budgetly.html">Budgetly</a>
+    <a class="button" href="lifequest.html">LifeQuest</a>
+    <a class="button" href="ajs-printing.html">AJ’s Printing Services</a>
+  </div>
+</main>
+
+<footer><a class="brand" href="../index.html">vialh<span>.</span></a><div><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></div><small>© 2026 Vialh D. Gonzales</small></footer>
+</body>
+</html>
